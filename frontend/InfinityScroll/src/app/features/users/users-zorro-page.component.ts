@@ -37,7 +37,7 @@ export class UsersZorroPageComponent implements OnInit {
     await this.store.loadInitialPage();
   }
 
-  protected trackByUserId(index: number, user: { id: number }): number {
+  protected trackByUserId(_index: number, user: { id: number }): number {
     return user.id;
   }
 

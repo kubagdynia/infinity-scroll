@@ -4,7 +4,7 @@ import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/cor
 
 import { UsersApiService } from '../../core/services/users-api.service';
 import { UserCardComponent } from './user-card.component';
-import { USERS_PAGE_VIRTUAL_SCROLL_CONFIG } from './users-page-infinite-scroll.config';
+import { USERS_PAGE_VIRTUAL_SCROLL_CONFIG } from './users-page-virtual-scroll.config';
 import { UsersListStore } from './users-list.store';
 
 @Component({
@@ -18,13 +18,12 @@ import { UsersListStore } from './users-list.store';
 export class UsersPageComponent implements OnInit {
   protected readonly store = new UsersListStore(inject(UsersApiService));
   protected readonly virtualScrollConfig = USERS_PAGE_VIRTUAL_SCROLL_CONFIG;
-  protected readonly modeName = 'Angular CDK Virtual Scroll';
 
   async ngOnInit(): Promise<void> {
     await this.store.loadInitialPage();
   }
 
-  protected trackByUserId(index: number, user: { id: number }): number {
+  protected trackByUserId(_index: number, user: { id: number }): number {
     return user.id;
   }
 
