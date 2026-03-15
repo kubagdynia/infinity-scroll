@@ -1,9 +1,10 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import {
+  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
   ElementRef,
+  OnDestroy,
   PLATFORM_ID,
   inject,
   viewChild,
@@ -24,28 +25,38 @@ const RESIZE_DEBOUNCE_MS = 180;
   styleUrl: './users-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class UsersPageComponent {
+export class UsersPageComponent implements AfterViewInit, OnDestroy {
   protected readonly store = new UsersListStore(inject(UsersApiService));
   protected readonly sentinel = viewChild<ElementRef<HTMLElement>>('sentinel');
 
   private readonly platformId = inject(PLATFORM_ID);
-  private readonly destroyRef = inject(DestroyRef);
   private observer?: IntersectionObserver;
   private resizeDebounceId?: number;
+  private isDestroyed = false;
 
-  constructor() {
-    if (isPlatformBrowser(this.platformId)) {
-      queueMicrotask(() => void this.initialize());
+  async ngAfterViewInit(): Promise<void> {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
     }
 
-    this.destroyRef.onDestroy(() => {
-      this.disconnectObserver();
-      this.clearResizeDebounce();
+    this.observeSentinel();
+    window.addEventListener('resize', this.onResize, { passive: true });
 
-      if (isPlatformBrowser(this.platformId)) {
-        window.removeEventListener('resize', this.onResize);
-      }
-    });
+    const didLoad = await this.store.loadInitialPage();
+
+    if (didLoad && !this.isDestroyed) {
+      this.scheduleViewportEvaluation();
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.isDestroyed = true;
+    this.disconnectObserver();
+    this.clearResizeDebounce();
+
+    if (isPlatformBrowser(this.platformId)) {
+      window.removeEventListener('resize', this.onResize);
+    }
   }
 
   protected trackByUserId(index: number, user: { id: number }): number {
@@ -60,22 +71,10 @@ export class UsersPageComponent {
     }
   }
 
-  private async initialize(): Promise<void> {
-    this.observeSentinel();
-    window.addEventListener('resize', this.onResize, { passive: true });
-
-    const didLoad = await this.store.loadInitialPage();
-
-    if (didLoad) {
-      this.scheduleViewportEvaluation();
-    }
-  }
-
   private observeSentinel(): void {
     const sentinelElement = this.sentinel()?.nativeElement;
 
     if (!sentinelElement) {
-      queueMicrotask(() => this.observeSentinel());
       return;
     }
 
@@ -101,17 +100,21 @@ export class UsersPageComponent {
   private async handleIntersection(): Promise<void> {
     const didLoad = await this.store.loadNextPage();
 
-    if (didLoad) {
+    if (didLoad && !this.isDestroyed) {
       this.scheduleViewportEvaluation();
     }
   }
 
   private scheduleViewportEvaluation(): void {
-    requestAnimationFrame(() => void this.ensureViewportFilled());
+    requestAnimationFrame(() => {
+      if (!this.isDestroyed) {
+        void this.ensureViewportFilled();
+      }
+    });
   }
 
   private async ensureViewportFilled(): Promise<void> {
-    if (!this.store.canLoadMore()) {
+    if (this.isDestroyed || !this.store.canLoadMore()) {
       return;
     }
 
@@ -126,7 +129,7 @@ export class UsersPageComponent {
 
     const didLoad = await this.store.loadNextPage();
 
-    if (didLoad) {
+    if (didLoad && !this.isDestroyed) {
       this.scheduleViewportEvaluation();
     }
   }
@@ -134,7 +137,9 @@ export class UsersPageComponent {
   private readonly onResize = (): void => {
     this.clearResizeDebounce();
     this.resizeDebounceId = window.setTimeout(() => {
-      void this.ensureViewportFilled();
+      if (!this.isDestroyed) {
+        void this.ensureViewportFilled();
+      }
     }, RESIZE_DEBOUNCE_MS);
   };
 
