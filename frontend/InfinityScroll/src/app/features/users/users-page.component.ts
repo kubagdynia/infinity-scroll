@@ -4,6 +4,7 @@ import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/cor
 import { UsersApiService } from '../../core/services/users-api.service';
 import { InfiniteScrollTriggerDirective } from '../../shared/directives/infinite-scroll-trigger.directive';
 import { UserCardComponent } from './user-card.component';
+import { USERS_PAGE_INFINITE_SCROLL_CONFIG } from './users-page-infinite-scroll.config';
 import { UsersListStore } from './users-list.store';
 
 @Component({
@@ -16,6 +17,7 @@ import { UsersListStore } from './users-list.store';
 })
 export class UsersPageComponent implements OnInit {
   protected readonly store = new UsersListStore(inject(UsersApiService));
+  protected readonly infiniteScrollConfig = USERS_PAGE_INFINITE_SCROLL_CONFIG;
 
   async ngOnInit(): Promise<void> {
     await this.store.loadInitialPage();

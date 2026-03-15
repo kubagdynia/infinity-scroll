@@ -11,10 +11,6 @@ import {
   output,
 } from '@angular/core';
 
-const DEFAULT_VIEWPORT_FILL_OFFSET = 80;
-const DEFAULT_RESIZE_DEBOUNCE_MS = 180;
-const DEFAULT_PREFETCH_OFFSET = 320;
-
 @Directive({
   selector: '[appInfiniteScrollTrigger]',
   standalone: true,
@@ -24,13 +20,13 @@ export class InfiniteScrollTriggerDirective implements AfterViewInit, OnDestroy 
   readonly canLoadMore = input(true, { alias: 'infiniteScrollCanLoadMore' });
   readonly isLoading = input(false, { alias: 'infiniteScrollIsLoading' });
   readonly contentVersion = input(0, { alias: 'infiniteScrollContentVersion' });
-  readonly viewportFillOffset = input(DEFAULT_VIEWPORT_FILL_OFFSET, {
+  readonly viewportFillOffset = input.required<number>({
     alias: 'infiniteScrollViewportFillOffset',
   });
-  readonly resizeDebounceMs = input(DEFAULT_RESIZE_DEBOUNCE_MS, {
+  readonly resizeDebounceMs = input.required<number>({
     alias: 'infiniteScrollResizeDebounceMs',
   });
-  readonly prefetchOffset = input(DEFAULT_PREFETCH_OFFSET, {
+  readonly prefetchOffset = input.required<number>({
     alias: 'infiniteScrollPrefetchOffset',
   });
   readonly loadMore = output<void>({ alias: 'infiniteScrollLoadMore' });

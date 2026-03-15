@@ -78,6 +78,9 @@
     [infiniteScrollCanLoadMore]="store.hasNextPage()"
     [infiniteScrollIsLoading]="store.isLoading()"
     [infiniteScrollContentVersion]="store.loadedItemsCount()"
+    [infiniteScrollViewportFillOffset]="infiniteScrollConfig.viewportFillOffset"
+    [infiniteScrollResizeDebounceMs]="infiniteScrollConfig.resizeDebounceMs"
+    [infiniteScrollPrefetchOffset]="infiniteScrollConfig.prefetchOffset"
     (infiniteScrollLoadMore)="loadMore()"
   ></div>
 </main>

@@ -15,6 +15,9 @@ type ObserverEntry = Pick<IntersectionObserverEntry, 'isIntersecting'>;
       [infiniteScrollCanLoadMore]="canLoadMore"
       [infiniteScrollIsLoading]="isLoading"
       [infiniteScrollContentVersion]="contentVersion"
+      [infiniteScrollViewportFillOffset]="viewportFillOffset"
+      [infiniteScrollResizeDebounceMs]="resizeDebounceMs"
+      [infiniteScrollPrefetchOffset]="prefetchOffset"
       (infiniteScrollLoadMore)="handleLoadMore()"
     ></div>
   `,
@@ -24,6 +27,9 @@ class HostComponent {
   canLoadMore = true;
   isLoading = false;
   contentVersion = 0;
+  viewportFillOffset = 80;
+  resizeDebounceMs = 180;
+  prefetchOffset = 320;
   loadMoreCalls = 0;
 
   handleLoadMore(): void {
