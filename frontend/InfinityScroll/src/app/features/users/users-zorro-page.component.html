@@ -1,0 +1,102 @@
+<main class="users-zorro">
+  <section class="users-zorro__hero">
+    <div>
+      <p class="users-zorro__eyebrow">ng-zorro</p>
+      <h1>Ant Design style cards with classic infinite scrolling on the page.</h1>
+      <p class="users-zorro__intro">
+        This variant keeps the same paged API and full-page scroll loading, but swaps the visual
+        layer to ng-zorro components so you can compare development ergonomics and UI output.
+      </p>
+    </div>
+
+    <div class="users-zorro__stats">
+      <nz-card nzSize="small">
+        <span class="users-zorro__stat-label">Loaded</span>
+        <strong data-testid="loaded-count">{{ store.loadedItemsCount() }}</strong>
+      </nz-card>
+      <nz-card nzSize="small">
+        <span class="users-zorro__stat-label">Total</span>
+        <strong>{{ store.totalItems() || '500' }}</strong>
+      </nz-card>
+      <nz-card nzSize="small">
+        <span class="users-zorro__stat-label">Progress</span>
+        <strong>{{ store.completionRatio() }}%</strong>
+      </nz-card>
+    </div>
+  </section>
+
+  @if (store.error()) {
+    <section class="users-zorro__alert" role="alert">
+      <div>
+        <h2>Loading interrupted</h2>
+        <p>{{ store.error() }}</p>
+      </div>
+      <button nz-button nzType="primary" (click)="retry()">Retry</button>
+    </section>
+  }
+
+  @if (store.isInitialLoading()) {
+    <section class="users-zorro__skeletons" aria-label="Loading users">
+      @for (placeholder of [1, 2, 3, 4, 5, 6]; track placeholder) {
+        <nz-card nzSize="small">
+          <nz-skeleton [nzActive]="true" [nzParagraph]="{ rows: 3 }"></nz-skeleton>
+        </nz-card>
+      }
+    </section>
+  }
+
+  @if (store.hasUsers()) {
+    <section class="users-zorro__grid" aria-label="Users list">
+      @for (user of store.users(); track trackByUserId($index, user)) {
+        <nz-card data-testid="user-card" [nzTitle]="cardTitle" [nzExtra]="cardExtra">
+          <ng-template #cardTitle>
+            <div class="users-zorro__card-title">
+              <span>User #{{ user.id }}</span>
+            </div>
+          </ng-template>
+
+          <ng-template #cardExtra>
+            <nz-tag nzColor="cyan">{{ user.wiek }} years</nz-tag>
+          </ng-template>
+
+          <div class="users-zorro__card-body">
+            <h2>{{ user.imie }} {{ user.nazwisko }}</h2>
+            <p>{{ user.adres }}</p>
+          </div>
+        </nz-card>
+      }
+    </section>
+  }
+
+  @if (!store.isInitialLoading() && !store.hasUsers() && !store.error()) {
+    <section class="users-zorro__empty-state">
+      <nz-empty nzNotFoundContent="No users available"></nz-empty>
+    </section>
+  }
+
+  @if (store.isLoadingMore()) {
+    <section class="users-zorro__footer">
+      <nz-spin nzSimple></nz-spin>
+      <p>Loading another page of users...</p>
+    </section>
+  }
+
+  @if (!store.hasNextPage() && store.hasUsers()) {
+    <section class="users-zorro__footer users-zorro__footer--done">
+      <p>All {{ store.loadedItemsCount() }} users loaded.</p>
+    </section>
+  }
+
+  <div
+    class="users-zorro__sentinel"
+    aria-hidden="true"
+    [appInfiniteScrollTrigger]="store.currentPage() > 0"
+    [infiniteScrollCanLoadMore]="store.hasNextPage()"
+    [infiniteScrollIsLoading]="store.isLoading()"
+    [infiniteScrollContentVersion]="store.loadedItemsCount()"
+    [infiniteScrollViewportFillOffset]="zorroScrollConfig.viewportFillOffset"
+    [infiniteScrollResizeDebounceMs]="zorroScrollConfig.resizeDebounceMs"
+    [infiniteScrollPrefetchOffset]="zorroScrollConfig.prefetchOffset"
+    (infiniteScrollLoadMore)="loadMore()"
+  ></div>
+</main>

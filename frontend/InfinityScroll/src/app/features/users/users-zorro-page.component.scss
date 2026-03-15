@@ -1,0 +1,163 @@
+:host {
+  display: block;
+}
+
+.users-zorro {
+  min-height: 100vh;
+  padding: 3rem clamp(1rem, 3vw, 2rem) 5rem;
+}
+
+.users-zorro__hero {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1.4fr) minmax(18rem, 0.9fr);
+  align-items: start;
+  max-width: 88rem;
+  margin: 0 auto 2rem;
+}
+
+.users-zorro__eyebrow,
+.users-zorro__intro,
+.users-zorro__stat-label,
+.users-zorro__alert p,
+.users-zorro__footer p,
+.users-zorro__card-body p {
+  margin: 0;
+}
+
+.users-zorro__eyebrow {
+  color: #0891b2;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.users-zorro__hero h1 {
+  margin: 0.7rem 0 0.9rem;
+  color: #0f172a;
+  font-size: clamp(2.3rem, 6vw, 4.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.users-zorro__intro {
+  max-width: 44rem;
+  color: rgba(15, 23, 42, 0.72);
+  line-height: 1.7;
+}
+
+.users-zorro__stats {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.users-zorro__stats nz-card strong {
+  display: block;
+  margin-top: 0.35rem;
+  color: #0f172a;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+}
+
+.users-zorro__stat-label {
+  color: rgba(15, 23, 42, 0.58);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.users-zorro__alert,
+.users-zorro__footer,
+.users-zorro__empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 88rem;
+  margin: 1.25rem auto;
+  padding: 1rem 1.15rem;
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+}
+
+.users-zorro__alert {
+  border: 1px solid rgba(248, 113, 113, 0.22);
+  background: rgba(254, 242, 242, 0.96);
+}
+
+.users-zorro__alert h2,
+.users-zorro__card-body h2 {
+  margin: 0;
+}
+
+.users-zorro__skeletons,
+.users-zorro__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  max-width: 88rem;
+  margin: 0 auto;
+}
+
+.users-zorro__grid nz-card,
+.users-zorro__skeletons nz-card,
+.users-zorro__stats nz-card {
+  border-radius: 1.25rem;
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.08);
+}
+
+.users-zorro__card-title {
+  font-weight: 700;
+}
+
+.users-zorro__card-body {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.users-zorro__card-body h2 {
+  color: #0f172a;
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  line-height: 1.1;
+}
+
+.users-zorro__card-body p {
+  color: rgba(15, 23, 42, 0.7);
+  line-height: 1.65;
+}
+
+.users-zorro__footer {
+  justify-content: center;
+  color: rgba(15, 23, 42, 0.72);
+}
+
+.users-zorro__footer--done {
+  background: rgba(236, 253, 245, 0.95);
+  color: #065f46;
+}
+
+.users-zorro__sentinel {
+  width: 100%;
+  height: 1px;
+}
+
+@media (max-width: 900px) {
+  .users-zorro__hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .users-zorro {
+    padding-top: 1rem;
+  }
+
+  .users-zorro__alert,
+  .users-zorro__footer,
+  .users-zorro__empty-state {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
