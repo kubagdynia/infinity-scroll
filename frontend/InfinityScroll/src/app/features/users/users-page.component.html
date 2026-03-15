@@ -51,7 +51,8 @@
           <h2>Virtualized list window</h2>
         </div>
         <p class="users-page__viewport-copy">
-          Scroll happens inside the list surface. The DOM stays compact even while the loaded dataset grows.
+          Scroll happens inside the list surface. The DOM stays compact even while the loaded
+          dataset grows.
         </p>
       </div>
 
@@ -64,7 +65,10 @@
         [maxBufferPx]="virtualScrollConfig.maxBufferPx"
         (scrolledIndexChange)="onScrolledIndexChange($event)"
       >
-        <div class="users-page__virtual-item" *cdkVirtualFor="let user of store.users(); trackBy: trackByUserId">
+        <div
+          class="users-page__virtual-item"
+          *cdkVirtualFor="let user of store.users(); trackBy: trackByUserId"
+        >
           <app-user-card [user]="user" />
         </div>
       </cdk-virtual-scroll-viewport>

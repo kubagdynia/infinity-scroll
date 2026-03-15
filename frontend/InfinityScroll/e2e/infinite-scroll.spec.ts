@@ -99,7 +99,9 @@ test.describe('infinite scroll users page', () => {
     expect(settledCount).toBeLessThan(25);
   });
 
-  test('allows switching to the classic route and keeps loading on full-page scroll', async ({ page }) => {
+  test('allows switching to the classic route and keeps loading on full-page scroll', async ({
+    page,
+  }) => {
     await page.goto('/virtual');
     await page.getByRole('link', { name: 'Classic' }).click();
 
