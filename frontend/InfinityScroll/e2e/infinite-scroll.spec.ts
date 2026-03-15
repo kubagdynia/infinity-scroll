@@ -1,13 +1,20 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+async function waitForUserCountToIncrease(page: Page, currentCount: number) {
+  await expect
+    .poll(async () => page.getByTestId('user-card').count(), {
+      timeout: 4500,
+      intervals: [250, 500, 750, 1000],
+    })
+    .toBeGreaterThan(currentCount);
+}
 
 test.describe('infinite scroll users page', () => {
   test('loads more users while scrolling until the last page', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByTestId('user-card').first()).toBeVisible();
 
-    let previousCount = 0;
-
-    for (let attempt = 0; attempt < 60; attempt += 1) {
+    for (let attempt = 0; attempt < 30; attempt += 1) {
       const currentCount = await page.getByTestId('user-card').count();
 
       if (currentCount === 500) {
@@ -15,13 +22,7 @@ test.describe('infinite scroll users page', () => {
       }
 
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-
-      if (currentCount === previousCount) {
-        await page.waitForTimeout(250);
-      } else {
-        previousCount = currentCount;
-        await page.waitForTimeout(120);
-      }
+      await waitForUserCountToIncrease(page, currentCount);
     }
 
     await expect(page.getByTestId('user-card')).toHaveCount(500);
