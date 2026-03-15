@@ -1,0 +1,10 @@
+<article class="user-card" data-testid="user-card">
+  <div class="user-card__top-row">
+    <p class="user-card__eyebrow">User #{{ user().id }}</p>
+    <span class="user-card__age">{{ user().wiek }} years</span>
+  </div>
+
+  <h2 class="user-card__name">{{ user().imie }} {{ user().nazwisko }}</h2>
+
+  <p class="user-card__address">{{ user().adres }}</p>
+</article>

@@ -1,0 +1,17 @@
+@InfinityScroll_HostAddress = http://localhost:5218
+
+GET {{InfinityScroll_HostAddress}}/api/v1/users?PageNumber=1&PageSize=20
+Accept: application/json
+
+###
+
+GET {{InfinityScroll_HostAddress}}/api/v1/users?PageNumber=2&PageSize=50
+Accept: application/json
+
+###
+
+GET {{InfinityScroll_HostAddress}}/api/v1/users?PageNumber=1&PageSize=101
+Accept: application/json
+
+###
+

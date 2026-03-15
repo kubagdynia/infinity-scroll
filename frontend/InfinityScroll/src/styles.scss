@@ -1,0 +1,32 @@
+:root {
+  color-scheme: light;
+  --page-bg: #f8fafc;
+  --text-primary: #0f172a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text-primary);
+  font-family: Aptos, 'Segoe UI Variable', 'Trebuchet MS', sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(45, 212, 191, 0.14), transparent 22%),
+    radial-gradient(circle at right 12%, rgba(249, 115, 22, 0.16), transparent 26%),
+    linear-gradient(180deg, #f8fafc 0%, #eff6ff 42%, #f8fafc 100%);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+} /* You can add global styles to this file, and also import other style files */

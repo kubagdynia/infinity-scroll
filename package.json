@@ -1,0 +1,14 @@
+{
+  "name": "infinity-scroll-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n backend,frontend -c blue,green \"dotnet watch --project backend/InfinityScroll/InfinityScroll/InfinityScroll.csproj run --launch-profile http\" \"npm run start --prefix frontend/InfinityScroll\"",
+    "build": "npm run build --prefix frontend/InfinityScroll && dotnet build backend/InfinityScroll/InfinityScroll/InfinityScroll.csproj",
+    "publish": "dotnet publish backend/InfinityScroll/InfinityScroll/InfinityScroll.csproj",
+    "test": "dotnet build backend/InfinityScroll/InfinityScroll/InfinityScroll.csproj && npm run test --prefix frontend/InfinityScroll",
+    "e2e": "npm run e2e --prefix frontend/InfinityScroll"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

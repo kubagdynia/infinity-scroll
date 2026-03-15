@@ -1,0 +1,56 @@
+.user-card {
+  display: grid;
+  gap: 0.9rem;
+  min-height: 12rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  border-radius: 1.5rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(245, 247, 255, 0.9)),
+    rgba(255, 255, 255, 0.92);
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.user-card__top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.user-card__eyebrow,
+.user-card__age,
+.user-card__address {
+  margin: 0;
+}
+
+.user-card__eyebrow {
+  color: rgba(15, 23, 42, 0.56);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.user-card__age {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(13, 148, 136, 0.12);
+  color: rgb(15, 118, 110);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.user-card__name {
+  margin: 0;
+  color: rgb(15, 23, 42);
+  font-size: clamp(1.4rem, 2vw, 1.85rem);
+  line-height: 1.05;
+}
+
+.user-card__address {
+  align-self: end;
+  color: rgba(15, 23, 42, 0.72);
+  line-height: 1.6;
+}

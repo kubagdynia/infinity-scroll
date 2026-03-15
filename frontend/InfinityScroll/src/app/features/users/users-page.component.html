@@ -1,0 +1,75 @@
+<main class="users-page">
+  <section class="users-page__hero">
+    <div class="users-page__hero-copy">
+      <p class="users-page__eyebrow">ASP.NET Core Minimal API</p>
+      <h1>Infinite scroll for 500 mocked users, without runaway requests.</h1>
+      <p class="users-page__intro">
+        The page loads users progressively from the backend and keeps the scroll behavior stable
+        even when the viewport changes.
+      </p>
+    </div>
+
+    <div class="users-page__stats" aria-label="Loading summary">
+      <div class="users-page__stat-card">
+        <span class="users-page__stat-label">Loaded</span>
+        <strong>{{ store.loadedItemsCount() }}</strong>
+      </div>
+      <div class="users-page__stat-card">
+        <span class="users-page__stat-label">Total</span>
+        <strong>{{ store.totalItems() || '500' }}</strong>
+      </div>
+      <div class="users-page__stat-card">
+        <span class="users-page__stat-label">Progress</span>
+        <strong>{{ store.completionRatio() }}%</strong>
+      </div>
+    </div>
+  </section>
+
+  @if (store.error()) {
+    <section class="users-page__feedback users-page__feedback--error" role="alert">
+      <div>
+        <h2>Loading interrupted</h2>
+        <p>{{ store.error() }}</p>
+      </div>
+      <button type="button" class="users-page__retry-button" (click)="retry()">Retry</button>
+    </section>
+  }
+
+  @if (store.isInitialLoading()) {
+    <section class="users-page__skeleton" aria-label="Loading users">
+      @for (placeholder of [1, 2, 3, 4, 5, 6]; track placeholder) {
+        <div class="users-page__skeleton-card"></div>
+      }
+    </section>
+  }
+
+  @if (store.hasUsers()) {
+    <section class="users-page__grid" aria-label="Users list">
+      @for (user of store.users(); track trackByUserId($index, user)) {
+        <app-user-card [user]="user" />
+      }
+    </section>
+  }
+
+  @if (!store.isInitialLoading() && !store.hasUsers() && !store.error()) {
+    <section class="users-page__feedback" aria-live="polite">
+      <h2>No users available</h2>
+      <p>The API returned no data for the current query.</p>
+    </section>
+  }
+
+  @if (store.isLoadingMore()) {
+    <section class="users-page__footer-state" aria-live="polite">
+      <div class="users-page__spinner" aria-hidden="true"></div>
+      <p>Loading another page of users...</p>
+    </section>
+  }
+
+  @if (!store.hasNextPage() && store.hasUsers()) {
+    <section class="users-page__footer-state users-page__footer-state--done" aria-live="polite">
+      <p>All {{ store.loadedItemsCount() }} users loaded.</p>
+    </section>
+  }
+
+  <div #sentinel class="users-page__sentinel" aria-hidden="true"></div>
+</main>
