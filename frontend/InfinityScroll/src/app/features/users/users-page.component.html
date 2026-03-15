@@ -71,5 +71,13 @@
     </section>
   }
 
-  <div #sentinel class="users-page__sentinel" aria-hidden="true"></div>
+  <div
+    class="users-page__sentinel"
+    aria-hidden="true"
+    [appInfiniteScrollTrigger]="store.currentPage() > 0"
+    [infiniteScrollCanLoadMore]="store.hasNextPage()"
+    [infiniteScrollIsLoading]="store.isLoading()"
+    [infiniteScrollContentVersion]="store.loadedItemsCount()"
+    (infiniteScrollLoadMore)="loadMore()"
+  ></div>
 </main>
