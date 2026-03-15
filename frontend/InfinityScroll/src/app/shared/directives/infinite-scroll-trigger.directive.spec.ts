@@ -50,7 +50,7 @@ describe('InfiniteScrollTriggerDirective', () => {
     disconnect.mockReset();
   });
 
-  it('emits loadMore when the sentinel intersects and the directive is active', async () => {
+  it('emits loadMore when the load-more trigger intersects and the directive is active', async () => {
     vi.stubGlobal(
       'IntersectionObserver',
       class {
