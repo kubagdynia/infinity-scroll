@@ -1,4 +1,4 @@
-import { computed, signal } from '@angular/core';
+import { Injectable, computed, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
 import { PagedResponse } from '../../core/models/paged-response.model';
@@ -7,6 +7,7 @@ import { UsersApiService } from '../../core/services/users-api.service';
 
 const DEFAULT_PAGE_SIZE = 20;
 
+@Injectable()
 export class UsersListStore {
   private readonly requestedPages = new Set<number>();
 

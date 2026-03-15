@@ -7,7 +7,6 @@ import { NzSkeletonModule } from 'ng-zorro-antd/skeleton';
 import { NzSpinModule } from 'ng-zorro-antd/spin';
 import { NzTagModule } from 'ng-zorro-antd/tag';
 
-import { UsersApiService } from '../../core/services/users-api.service';
 import { InfiniteScrollTriggerDirective } from '../../shared/directives/infinite-scroll-trigger.directive';
 import { USERS_PAGE_CLASSIC_SCROLL_CONFIG } from './users-page-classic-scroll.config';
 import { UsersListStore } from './users-list.store';
@@ -25,12 +24,13 @@ import { UsersListStore } from './users-list.store';
     NzSpinModule,
     NzTagModule,
   ],
+  providers: [UsersListStore],
   templateUrl: './users-zorro-page.component.html',
   styleUrl: './users-zorro-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UsersZorroPageComponent implements OnInit {
-  protected readonly store = new UsersListStore(inject(UsersApiService));
+  protected readonly store = inject(UsersListStore);
   protected readonly zorroScrollConfig = USERS_PAGE_CLASSIC_SCROLL_CONFIG;
 
   async ngOnInit(): Promise<void> {

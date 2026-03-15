@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { ChangeDetectionStrategy, Component, OnInit, inject } from '@angular/core';
 
-import { UsersApiService } from '../../core/services/users-api.service';
 import { UserCardComponent } from './user-card.component';
 import { USERS_PAGE_VIRTUAL_SCROLL_CONFIG } from './users-page-virtual-scroll.config';
 import { UsersListStore } from './users-list.store';
@@ -11,12 +10,13 @@ import { UsersListStore } from './users-list.store';
   selector: 'app-users-page',
   standalone: true,
   imports: [CommonModule, ScrollingModule, UserCardComponent],
+  providers: [UsersListStore],
   templateUrl: './users-page.component.html',
   styleUrl: './users-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UsersPageComponent implements OnInit {
-  protected readonly store = new UsersListStore(inject(UsersApiService));
+  protected readonly store = inject(UsersListStore);
   protected readonly virtualScrollConfig = USERS_PAGE_VIRTUAL_SCROLL_CONFIG;
 
   async ngOnInit(): Promise<void> {
