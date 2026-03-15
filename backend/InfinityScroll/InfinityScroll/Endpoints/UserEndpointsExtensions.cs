@@ -8,7 +8,7 @@ public static class UserEndpointsExtensions
 
     public static WebApplication MapUserEndpoints(this WebApplication app)
     {
-        app.MapGet("/api/v1/users", (IUserService userService, int pageNumber = 1, int pageSize = 20) =>
+        app.MapGet("/api/v1/users", async (IUserService userService, int pageNumber = 1, int pageSize = 20, CancellationToken cancellationToken = default) =>
             {
                 var validationErrors = new Dictionary<string, string[]>();
 
@@ -31,7 +31,7 @@ public static class UserEndpointsExtensions
                     return Results.ValidationProblem(validationErrors);
                 }
 
-                var response = userService.GetUsers(pageNumber, pageSize);
+                var response = await userService.GetUsersAsync(pageNumber, pageSize, cancellationToken);
 
                 return Results.Ok(response);
             })

@@ -1,4 +1,5 @@
 using InfinityScroll.Models;
+using Microsoft.Extensions.Options;
 
 namespace InfinityScroll.Services;
 
@@ -28,8 +29,28 @@ public class UserService : IUserService
             $"ul. {Streets[(index - 1) % Streets.Length]} {index}, {20 + ((index - 1) % 70):00}-{100 + ((index - 1) % 900):000} Warszawa"))
         .ToArray();
 
-    public PagedResponse<UserDto> GetUsers(int pageNumber, int pageSize)
+    private readonly ApiSimulationOptions _apiSimulationOptions;
+    private readonly ILogger<UserService> _logger;
+
+    public UserService(IOptions<ApiSimulationOptions> apiSimulationOptions, ILogger<UserService> logger)
     {
+        _apiSimulationOptions = apiSimulationOptions.Value;
+        _logger = logger;
+    }
+
+    public async Task<PagedResponse<UserDto>> GetUsersAsync(int pageNumber, int pageSize, CancellationToken cancellationToken = default)
+    {
+        if (_apiSimulationOptions.IsEnabled)
+        {
+            var delayMilliseconds = Random.Shared.Next(
+                _apiSimulationOptions.MinDelayMilliseconds,
+                _apiSimulationOptions.MaxDelayMilliseconds + 1);
+
+            _logger.LogInformation("Simulated API delay: {DelayMilliseconds} ms", delayMilliseconds);
+
+            await Task.Delay(delayMilliseconds, cancellationToken);
+        }
+
         var totalItems = _users.Count;
         var totalPages = totalItems == 0 ? 0 : (int)Math.Ceiling(totalItems / (double)pageSize);
         var items = _users

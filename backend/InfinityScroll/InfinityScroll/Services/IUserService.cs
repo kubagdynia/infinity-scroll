@@ -4,6 +4,6 @@ namespace InfinityScroll.Services;
 
 public interface IUserService
 {
-    PagedResponse<UserDto> GetUsers(int pageNumber, int pageSize);
+    Task<PagedResponse<UserDto>> GetUsersAsync(int pageNumber, int pageSize, CancellationToken cancellationToken = default);
 }
 

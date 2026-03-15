@@ -8,6 +8,7 @@ const string FrontendCorsPolicy = "Frontend";
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.Configure<ApiSimulationOptions>(builder.Configuration.GetSection(ApiSimulationOptions.SectionName));
 builder.Services.AddSingleton<IUserService, UserService>();
 builder.Services.AddCors(options =>
 {
