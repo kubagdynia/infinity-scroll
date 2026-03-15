@@ -1,18 +1,18 @@
 <main class="users-page">
   <section class="users-page__hero">
     <div class="users-page__hero-copy">
-      <p class="users-page__eyebrow">ASP.NET Core Minimal API</p>
-      <h1>Infinite scroll for 500 mocked users, without runaway requests.</h1>
+      <p class="users-page__eyebrow">{{ modeName }}</p>
+      <h1>Virtualized rendering with backend paging, tuned for smoother long-list scrolling.</h1>
       <p class="users-page__intro">
-        The page loads users progressively from the backend and keeps the scroll behavior stable
-        even when the viewport changes.
+        This version keeps the paged API, but renders only the visible slice of the list inside a
+        dedicated viewport so you can compare responsiveness against the classic full-page mode.
       </p>
     </div>
 
     <div class="users-page__stats" aria-label="Loading summary">
       <div class="users-page__stat-card">
         <span class="users-page__stat-label">Loaded</span>
-        <strong>{{ store.loadedItemsCount() }}</strong>
+        <strong data-testid="loaded-count">{{ store.loadedItemsCount() }}</strong>
       </div>
       <div class="users-page__stat-card">
         <span class="users-page__stat-label">Total</span>
@@ -44,10 +44,30 @@
   }
 
   @if (store.hasUsers()) {
-    <section class="users-page__grid" aria-label="Users list">
-      @for (user of store.users(); track trackByUserId($index, user)) {
-        <app-user-card [user]="user" />
-      }
+    <section class="users-page__viewport-shell">
+      <div class="users-page__viewport-summary">
+        <div>
+          <p class="users-page__viewport-label">Viewport Mode</p>
+          <h2>Virtualized list window</h2>
+        </div>
+        <p class="users-page__viewport-copy">
+          Scroll happens inside the list surface. The DOM stays compact even while the loaded dataset grows.
+        </p>
+      </div>
+
+      <cdk-virtual-scroll-viewport
+        class="users-page__viewport"
+        aria-label="Users list"
+        data-testid="users-viewport"
+        [itemSize]="virtualScrollConfig.itemSizePx"
+        [minBufferPx]="virtualScrollConfig.minBufferPx"
+        [maxBufferPx]="virtualScrollConfig.maxBufferPx"
+        (scrolledIndexChange)="onScrolledIndexChange($event)"
+      >
+        <div class="users-page__virtual-item" *cdkVirtualFor="let user of store.users(); trackBy: trackByUserId">
+          <app-user-card [user]="user" />
+        </div>
+      </cdk-virtual-scroll-viewport>
     </section>
   }
 
@@ -70,17 +90,4 @@
       <p>All {{ store.loadedItemsCount() }} users loaded.</p>
     </section>
   }
-
-  <div
-    class="users-page__sentinel"
-    aria-hidden="true"
-    [appInfiniteScrollTrigger]="store.currentPage() > 0"
-    [infiniteScrollCanLoadMore]="store.hasNextPage()"
-    [infiniteScrollIsLoading]="store.isLoading()"
-    [infiniteScrollContentVersion]="store.loadedItemsCount()"
-    [infiniteScrollViewportFillOffset]="infiniteScrollConfig.viewportFillOffset"
-    [infiniteScrollResizeDebounceMs]="infiniteScrollConfig.resizeDebounceMs"
-    [infiniteScrollPrefetchOffset]="infiniteScrollConfig.prefetchOffset"
-    (infiniteScrollLoadMore)="loadMore()"
-  ></div>
 </main>

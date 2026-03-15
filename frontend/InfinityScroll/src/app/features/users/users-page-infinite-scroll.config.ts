@@ -1,5 +1,6 @@
-export const USERS_PAGE_INFINITE_SCROLL_CONFIG = {
-  viewportFillOffset: 80,
-  resizeDebounceMs: 180,
-  prefetchOffset: 320,
+export const USERS_PAGE_VIRTUAL_SCROLL_CONFIG = {
+  itemSizePx: 232,
+  minBufferPx: 696,
+  maxBufferPx: 1392,
+  loadMoreThresholdItems: 8,
 } as const;

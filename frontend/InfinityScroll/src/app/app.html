@@ -1,1 +1,19 @@
-<router-outlet></router-outlet>
+<div class="app-shell">
+	<header class="app-shell__header">
+		<div class="app-shell__brand">
+			<span class="app-shell__eyebrow">Compare Modes</span>
+			<strong>Infinity Scroll Lab</strong>
+		</div>
+
+		<nav class="app-shell__nav" aria-label="Scroll mode switcher">
+			<a routerLink="/virtual" routerLinkActive="app-shell__link--active" class="app-shell__link">
+				Angular CDK
+			</a>
+			<a routerLink="/classic" routerLinkActive="app-shell__link--active" class="app-shell__link">
+				Classic
+			</a>
+		</nav>
+	</header>
+
+	<router-outlet></router-outlet>
+</div>

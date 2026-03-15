@@ -82,13 +82,86 @@
   text-transform: uppercase;
 }
 
-.users-page__grid,
 .users-page__skeleton {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: 1rem;
   max-width: 88rem;
   margin: 0 auto;
+}
+
+.users-page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  max-width: 88rem;
+  margin: 0 auto;
+}
+
+.users-page__viewport-shell {
+  max-width: 88rem;
+  margin: 0 auto;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 2rem;
+  background:
+    radial-gradient(circle at top left, rgba(14, 165, 233, 0.12), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(251, 146, 60, 0.14), transparent 28%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(241, 245, 249, 0.9));
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.1);
+}
+
+.users-page__viewport-summary {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.5rem 1rem;
+}
+
+.users-page__viewport-label,
+.users-page__viewport-copy {
+  margin: 0;
+}
+
+.users-page__viewport-label {
+  color: rgb(14, 116, 144);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.users-page__viewport-summary h2 {
+  margin: 0.3rem 0 0;
+  color: rgb(15, 23, 42);
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+}
+
+.users-page__viewport-copy {
+  max-width: 28rem;
+  color: rgba(15, 23, 42, 0.68);
+  line-height: 1.6;
+}
+
+.users-page__viewport {
+  display: block;
+  height: min(70vh, 48rem);
+  border-radius: 1.5rem;
+  padding: 0.35rem;
+  background: rgba(248, 250, 252, 0.88);
+  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.18);
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+.users-page__virtual-item {
+  box-sizing: border-box;
+  padding: 0.45rem;
+}
+
+.users-page__virtual-item app-user-card {
+  display: block;
 }
 
 .users-page__skeleton-card {
@@ -201,6 +274,15 @@
   .users-page__footer-state {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .users-page__viewport-summary {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .users-page__viewport {
+    height: 65vh;
   }
 
   .users-page__retry-button {
